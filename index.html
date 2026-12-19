@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="A hands-on computer science field guide. Explore CPU instructions, RAM, binary, storage, and computer components through interactive experiments.">
+  <title>How Computers Actually Work — An interactive field guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="How Computers Actually Work home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span>inside<span class="brand-dot">.</span>computer</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#discover">Discover</a>
+      <a href="#topics">The building blocks</a>
+      <a class="nav-cta" href="#cpu">Start exploring <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> A field guide to the machine in front of you</p>
+        <h1>How Computers<br> <span class="headline-line">Actually <span class="headline-accent">Work</span></span></h1>
+        <p class="hero-intro">There’s a whole world hiding inside that screen. Get hands-on with the tiny, brilliant ideas that make computers tick.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#topics">Explore the inside <span aria-hidden="true">↓</span></a>
+          <span class="read-time"><span aria-hidden="true">◷</span> Curious minds, start here</span>
+        </div>
+        <div class="hero-footnote"><span class="footnote-line"></span> NO BLACK BOXES. JUST GOOD QUESTIONS.</div>
+      </div>
+
+      <div class="machine-stage" aria-label="Illustration of a computer motherboard">
+        <div class="stage-label stage-label-top"><span>FIG. 01</span> &nbsp; THE COMPUTING MACHINE</div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="machine-glow"></div>
+        <svg class="motherboard" viewBox="0 0 540 440" role="img" aria-labelledby="board-title board-desc">
+          <title id="board-title">Inside a computer</title>
+          <desc id="board-desc">A glowing motherboard connects the processor, memory, and storage chips.</desc>
+          <defs>
+            <linearGradient id="boardFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#152a43"/>
+              <stop offset="1" stop-color="#0b1628"/>
+            </linearGradient>
+            <linearGradient id="chipFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#183951"/>
+              <stop offset="1" stop-color="#0b1c2d"/>
+            </linearGradient>
+            <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path class="board-base" d="M92 67h312l49 48v245l-42 34H107l-48-47V110z"/>
+          <path class="board-inner" d="M107 82h286l43 42v223l-36 30H116l-42-42V116z"/>
+          <g class="circuit-traces" fill="none" stroke="#286484" stroke-width="2">
+            <path d="M109 145h71v28h38M330 138h63v-25M329 277h64v32h54M188 287h-62v43h-20"/>
+            <path d="M151 109v23h31M373 198h46v-39h23M246 326v20h-62M304 98v-20"/>
+            <path d="M115 216h33v33h28M401 246h31v-29h16M253 327v-24"/>
+            <path d="M207 113v-20h33M335 324v20h29"/>
+          </g>
+          <g class="trace-nodes" fill="#63e6ff" filter="url(#softGlow)">
+            <circle cx="109" cy="145" r="3"/><circle cx="218" cy="173" r="3"/><circle cx="393" cy="113" r="3"/>
+            <circle cx="447" cy="309" r="3"/><circle cx="98" cy="330" r="3"/><circle cx="432" cy="159" r="3"/>
+            <circle cx="148" cy="249" r="3"/><circle cx="184" cy="346" r="3"/><circle cx="364" cy="344" r="3"/>
+          </g>
+          <g class="chip cpu-chip">
+            <rect x="198" y="146" width="146" height="146" rx="14" fill="#07101b" stroke="#3b9eb8" stroke-width="2"/>
+            <rect x="208" y="156" width="126" height="126" rx="9" fill="url(#chipFill)" stroke="#23708b"/>
+            <path d="M222 170h98v98h-98z" fill="none" stroke="#204c64"/>
+            <path d="M226 184h34v34h-34zM274 184h34v34h-34zM226 232h34v24h-34zM274 232h34v24h-34z" fill="#10273a" stroke="#2f7894"/>
+            <text x="271" y="279" text-anchor="middle" fill="#8feeff" font-family="DM Mono, monospace" font-size="9" letter-spacing="2">PROCESSOR</text>
+            <g stroke="#3986a0" stroke-width="2">
+              <path d="M220 137v9m18-9v9m18-9v9m18-9v9m18-9v9m18-9v9m18-9v9M220 292v9m18-9v9m18-9v9m18-9v9m18-9v9m18-9v9m18-9v9"/>
+              <path d="M189 169h9m-9 18h9m-9 18h9m-9 18h9m-9 18h9m-9 18h9m146-90h9m-9 18h9m-9 18h9m-9 18h9m-9 18h9"/>
+            </g>
+          </g>
+          <g class="chip ram-chip">
+            <rect x="102" y="180" width="55" height="94" rx="5" fill="url(#chipFill)" stroke="#3389a5"/>
+            <path d="M111 190h37v13h-37zm0 20h37v13h-37zm0 20h37v13h-37zm0 20h37v5h-37z" fill="#17344a" stroke="#286b84"/>
+            <path d="M111 274v8m10-8v8m10-8v8m10-8v8m10-8v8" stroke="#d3ad73" stroke-width="2"/>
+          </g>
+          <g class="chip storage-chip">
+            <rect x="374" y="178" width="52" height="88" rx="5" fill="url(#chipFill)" stroke="#3389a5"/>
+            <rect x="383" y="188" width="34" height="52" rx="3" fill="#10273a" stroke="#286b84"/>
+            <path d="M391 248v8m9-8v8m9-8v8m9-8v8" stroke="#d3ad73" stroke-width="2"/>
+            <circle cx="400" cy="202" r="6" fill="none" stroke="#5ddcf4"/><path d="M390 223h21" stroke="#286b84"/>
+          </g>
+          <g fill="#18384d" stroke="#2b708a">
+            <rect x="251" y="98" width="41" height="22" rx="3"/><rect x="246" y="328" width="51" height="20" rx="3"/>
+            <rect x="128" y="300" width="36" height="16" rx="3"/><rect x="343" y="121" width="25" height="13" rx="3"/>
+          </g>
+          <g class="board-lights" filter="url(#softGlow)">
+            <circle cx="358" cy="293" r="4" fill="#6cf6d4"/><circle cx="374" cy="293" r="4" fill="#ffc76c"/>
+            <circle cx="390" cy="293" r="4" fill="#6cf6d4"/>
+          </g>
+          <g fill="#70cfe7" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.5">
+            <text x="106" y="170">MEMORY</text><text x="375" y="167">FLASH</text>
+            <text x="247" y="365">SYSTEM BUS / 01</text>
+          </g>
+        </svg>
+        <div class="callout callout-cpu"><span class="callout-dot"></span><span>THE THINKER</span><i></i></div>
+        <div class="callout callout-ram"><span class="callout-dot"></span><span>SHORT-TERM MEMORY</span><i></i></div>
+        <div class="callout callout-storage"><i></i><span>LONG-TERM MEMORY</span><span class="callout-dot"></span></div>
+        <div class="stage-label stage-label-bottom"><span>01 — 04</span><span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span> SYSTEM ONLINE</div>
+      </div>
+      <a class="scroll-cue" href="#topics"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="topics-section" id="topics">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow section-eyebrow"><span class="section-index">01</span> THE BIG IDEAS</p>
+          <h2>Small parts. <span>Big magic.</span></h2>
+        </div>
+        <p class="section-intro">A computer is a team of simple ideas working together. Meet the crew that makes it all happen.</p>
+      </div>
+      <div class="topic-grid">
+        <article class="topic-card topic-cpu">
+          <div class="card-top"><span class="card-index">01 / PROCESS</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="topic-visual cpu-visual" aria-hidden="true"><div class="mini-chip"><span>CPU</span><i></i><i></i><i></i><i></i></div></div>
+          <h3>The CPU</h3><p>The tiny task-juggler that follows instructions and makes decisions at incredible speed.</p>
+          <button class="card-link" type="button" data-topic="cpu">Peek inside <span aria-hidden="true">↗</span></button>
+          <a class="card-experiment-link" href="#cpu">Try the CPU experiment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="topic-card topic-ram">
+          <div class="card-top"><span class="card-index">02 / REMEMBER</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="topic-visual ram-visual" aria-hidden="true"><div class="ram-stack"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <h3>RAM</h3><p>Your computer’s quick-access workspace: what it’s thinking about right this second.</p>
+          <button class="card-link" type="button" data-topic="ram">Peek inside <span aria-hidden="true">↗</span></button>
+          <a class="card-experiment-link" href="#ram">Try the RAM experiment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="topic-card topic-binary">
+          <div class="card-top"><span class="card-index">03 / SPEAK</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="topic-visual binary-visual" aria-hidden="true"><div class="binary-stream">01001<br>10110<br>01011</div><div class="binary-cursor"></div></div>
+          <h3>Binary</h3><p>How a world of pictures, music, and messages begins with just two symbols.</p>
+          <button class="card-link" type="button" data-topic="binary">Peek inside <span aria-hidden="true">↗</span></button>
+          <a class="card-experiment-link" href="#binary">Try the binary experiment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="topic-card topic-storage">
+          <div class="card-top"><span class="card-index">04 / KEEP</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <div class="topic-visual storage-visual" aria-hidden="true"><div class="drive"><span></span><i></i></div></div>
+          <h3>Storage</h3><p>Where your photos, games, and homework wait safely—even when the power’s off.</p>
+          <button class="card-link" type="button" data-topic="storage">Peek inside <span aria-hidden="true">↗</span></button>
+          <a class="card-experiment-link" href="#storage">Try the storage experiment <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab-intro" id="laboratory">
+      <div>
+        <p class="eyebrow section-eyebrow"><span class="section-index">02</span> THE INSIDE.COMPUTER LAB</p>
+        <h2>Five experiments.<br><span>One curious computer.</span></h2>
+      </div>
+      <div class="lab-progress-panel">
+        <div class="progress-label"><span>YOUR EXPLORER PROGRESS</span><strong id="progress-count">0 / 5 COMPLETE</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Experiments completed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progress-fill"></span></div>
+      </div>
+    </section>
+
+    <nav class="lab-nav" aria-label="Experiment navigation">
+      <a class="lab-home-link" href="#discover">← Home</a>
+      <div class="lab-nav-links">
+        <a href="#cpu">01 CPU</a><a href="#ram">02 RAM</a><a href="#binary">03 Binary</a><a href="#storage">04 Storage</a><a href="#build">05 Build a computer</a>
+      </div>
+    </nav>
+
+    <section class="experiment-section" id="cpu" data-experiment="cpu">
+      <header class="experiment-heading">
+        <div class="experiment-kicker"><span>EXPERIMENT 01</span><span class="kicker-line"></span><span>PROCESSING</span></div>
+        <h2>Meet the <span>Processor.</span></h2>
+        <p>How does a handful of numbers turn into an answer? Follow an instruction through the CPU, one step at a time.</p>
+      </header>
+      <div class="question-strip"><span class="question-mark">?</span><p><strong>THE QUESTION</strong> What happens between asking a computer to calculate and seeing the answer?</p></div>
+      <div class="cpu-lab lab-layout">
+        <div class="lab-controls">
+          <div class="panel-heading"><span>01 / GIVE THE CPU A TASK</span><span class="live-indicator">READY</span></div>
+          <div class="input-pair">
+            <label>First number<input id="cpu-first" type="number" value="8" step="any" inputmode="decimal"></label>
+            <label>Second number<input id="cpu-second" type="number" value="7" step="any" inputmode="decimal"></label>
+          </div>
+          <label class="field-label" for="cpu-operation">Choose an instruction</label>
+          <select id="cpu-operation">
+            <option value="add">Add (+)</option><option value="subtract">Subtract (−)</option><option value="multiply">Multiply (×)</option>
+          </select>
+          <div class="cpu-buttons">
+            <button class="control-button control-primary" id="cpu-start" type="button">Start <span>▶</span></button>
+            <button class="control-button" id="cpu-pause" type="button" disabled>Pause <span>Ⅱ</span></button>
+            <button class="control-button" id="cpu-next" type="button">Next step <span>→</span></button>
+            <button class="control-button control-reset" id="cpu-reset" type="button">Reset <span>↺</span></button>
+          </div>
+          <div class="stage-explanation" aria-live="polite">
+            <span class="stage-count" id="cpu-stage-count">WAITING / 06</span>
+            <p id="cpu-stage-copy">Set up a calculation, then start the instruction cycle.</p>
+          </div>
+          <div class="cpu-result" aria-live="polite"><span>OUTPUT</span><strong id="cpu-result">—</strong></div>
+        </div>
+        <div class="cpu-visual-panel">
+          <div class="panel-heading"><span>02 / INSTRUCTION PATH</span><span class="diagram-caption">SIMULATED DATA FLOW</span></div>
+          <div class="cpu-diagram" aria-label="CPU instruction flow diagram">
+            <div class="cpu-node" data-cpu-node="input"><span class="node-index">IN</span><strong>Input</strong><small id="cpu-input-value">8, 7</small></div>
+            <span class="data-link" data-cpu-link="1" aria-hidden="true"></span>
+            <div class="cpu-core">
+              <div class="cpu-node" data-cpu-node="control"><span class="node-index">CU</span><strong>Control Unit</strong><small>Reads the instruction</small></div>
+              <span class="data-link vertical-link" data-cpu-link="2" aria-hidden="true"></span>
+              <div class="cpu-core-lower">
+                <div class="cpu-node" data-cpu-node="registers"><span class="node-index">REG</span><strong>Registers</strong><small>Hold working values</small></div>
+                <span class="data-link" data-cpu-link="3" aria-hidden="true"></span>
+                <div class="cpu-node" data-cpu-node="alu"><span class="node-index">ALU</span><strong>Arithmetic Logic Unit</strong><small id="cpu-alu-value">Calculates</small></div>
+              </div>
+            </div>
+            <span class="data-link" data-cpu-link="4" aria-hidden="true"></span>
+            <div class="cpu-node" data-cpu-node="output"><span class="node-index">OUT</span><strong>Output</strong><small id="cpu-output-value">Waiting…</small></div>
+          </div>
+          <div class="cpu-data-readout"><span>INSTRUCTION</span><code id="cpu-instruction">—</code><span>REGISTER RESULT</span><code id="cpu-register-result">—</code></div>
+        </div>
+      </div>
+      <div class="learning-note"><span class="note-symbol">i</span><p><strong>What just happened?</strong> The Control Unit fetches and decodes the instruction. Registers hold the numbers close by. The ALU does the arithmetic, then the result travels to output.</p></div>
+      <div class="challenge-panel">
+        <div><p class="eyebrow">YOUR CPU CHALLENGE</p><h3>Can you make the answer 42?</h3><p>Choose any operation and numbers above, run the CPU, and see if its output is exactly 42.</p></div>
+        <button class="control-button challenge-button" type="button" id="cpu-challenge">Check my answer <span>→</span></button>
+        <p class="challenge-feedback" id="cpu-challenge-feedback" aria-live="polite"></p>
+      </div>
+      <div class="experiment-footer">
+        <button class="completion-button" type="button" data-complete="cpu" aria-pressed="false">Mark experiment complete <span aria-hidden="true">○</span></button>
+        <div class="prev-next"><span class="prev-link is-disabled">START HERE</span><a class="next-link" href="#ram">Next: RAM <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="experiment-section" id="ram" data-experiment="ram">
+      <header class="experiment-heading">
+        <div class="experiment-kicker"><span>EXPERIMENT 02</span><span class="kicker-line"></span><span>WORKING MEMORY</span></div>
+        <h2>Your Computer’s <span>Workspace.</span></h2>
+        <p>RAM is the computer’s quick-access workbench. Put something down, find it again, and see what happens when the lights go out.</p>
+      </header>
+      <div class="question-strip"><span class="question-mark">?</span><p><strong>THE QUESTION</strong> How does a computer keep track of lots of little pieces of information at once?</p></div>
+      <div class="ram-lab lab-layout">
+        <div class="lab-controls">
+          <div class="panel-heading"><span>01 / WRITE TO MEMORY</span><span class="live-indicator">8 ADDRESSES</span></div>
+          <label class="field-label" for="ram-value">Data to store</label>
+          <div class="inline-input"><input id="ram-value" type="text" maxlength="24" placeholder="e.g. score = 120"><button class="control-button control-primary" id="ram-add" type="button">Add block <span>＋</span></button></div>
+          <button class="text-button ram-write-button" id="ram-write" type="button">Write / change selected address <span>↳</span></button>
+          <label class="field-label" for="ram-location">Choose an address to read or change</label>
+          <div class="inline-input"><select id="ram-location" aria-label="Memory address"></select><button class="control-button" id="ram-read" type="button">Read <span>↗</span></button></div>
+          <div class="ram-message" id="ram-message" aria-live="polite">Memory is empty. Add a value to begin.</div>
+          <div class="ram-actions"><button class="text-button" id="ram-clear" type="button">Clear memory <span>×</span></button><button class="text-button" id="ram-power" type="button">Simulate power off <span>⏻</span></button></div>
+        </div>
+        <div class="ram-memory-panel">
+          <div class="memory-summary"><div><span>USED</span><strong id="ram-used">0 / 8</strong></div><div><span>AVAILABLE</span><strong id="ram-available">8 slots</strong></div><div class="memory-meter"><div class="progress-track"><span id="ram-fill"></span></div></div></div>
+          <div class="ram-cells" id="ram-cells" aria-label="Eight memory locations"></div>
+          <div class="ram-legend"><span><i class="legend-used"></i> occupied</span><span><i></i> available</span><span class="ram-access-note">Each address can be read directly</span></div>
+        </div>
+      </div>
+      <div class="compare-strip">
+        <div class="compare-side"><span class="compare-icon">RAM</span><div><strong>RAM / the desk</strong><p>Very fast, temporary working space. Usually clears when power is removed.</p></div></div>
+        <span class="compare-divider">VS</span>
+        <div class="compare-side"><span class="compare-icon storage-icon">SSD</span><div><strong>Storage / the bookshelf</strong><p>Keeps files for later, even after shutdown. It is roomier but slower to access.</p></div></div>
+      </div>
+      <div class="challenge-panel">
+        <div><p class="eyebrow">YOUR RAM CHALLENGE</p><h3>Remember this: NEON-42</h3><p>Store “NEON-42” in any address, read it back, and prove that the workspace can find its data.</p></div>
+        <button class="control-button challenge-button" id="ram-challenge" type="button">Check my memory <span>→</span></button>
+        <p class="challenge-feedback" id="ram-challenge-feedback" aria-live="polite"></p>
+      </div>
+      <div class="experiment-footer">
+        <button class="completion-button" type="button" data-complete="ram" aria-pressed="false">Mark experiment complete <span aria-hidden="true">○</span></button>
+        <div class="prev-next"><a class="prev-link" href="#cpu">← CPU</a><a class="next-link" href="#binary">Next: Binary <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="experiment-section" id="binary" data-experiment="binary">
+      <header class="experiment-heading">
+        <div class="experiment-kicker"><span>EXPERIMENT 03</span><span class="kicker-line"></span><span>NUMBER SYSTEMS</span></div>
+        <h2>The Language of <span>Computers.</span></h2>
+        <p>Computers build everything from two states: on and off. Flip a few switches and watch those tiny choices become a number.</p>
+      </header>
+      <div class="question-strip"><span class="question-mark">?</span><p><strong>THE QUESTION</strong> How can a row of eight on/off switches represent a number?</p></div>
+      <div class="binary-lab">
+        <div class="binary-converters lab-layout">
+          <div class="lab-controls">
+            <div class="panel-heading"><span>01 / DECIMAL → BINARY</span><span class="live-indicator">8-BIT BYTE</span></div>
+            <label class="field-label" for="decimal-input">Enter a decimal number (0–255)</label>
+            <input id="decimal-input" type="number" min="0" max="255" step="1" value="42">
+            <div class="conversion-output"><span>IN BINARY</span><strong id="decimal-output">00101010</strong></div>
+          </div>
+          <div class="lab-controls">
+            <div class="panel-heading"><span>02 / BINARY → DECIMAL</span><span class="live-indicator">8 BITS</span></div>
+            <label class="field-label" for="binary-input">Enter eight 0s or 1s</label>
+            <input id="binary-input" type="text" inputmode="numeric" maxlength="8" value="00101010" autocomplete="off">
+            <div class="conversion-output"><span>IN DECIMAL</span><strong id="binary-output">42</strong></div>
+            <p class="input-hint" id="binary-input-hint" aria-live="polite">Try changing one bit.</p>
+          </div>
+        </div>
+        <div class="switchboard">
+          <div class="panel-heading"><span>03 / FLIP THE BITS</span><span class="switch-total">YOUR BYTE = <strong id="switch-decimal">42</strong></span></div>
+          <div class="bit-switches" id="bit-switches" aria-label="Eight binary switches">
+            <div class="bit-column"><span class="bit-place">128</span><button type="button" role="switch" aria-checked="false" aria-label="Toggle bit with place value 128" data-bit="0">0</button><span class="bit-power">2⁷</span></div>
+            <div class="bit-column"><span class="bit-place">64</span><button type="button" role="switch" aria-checked="false" aria-label="Toggle bit with place value 64" data-bit="1">0</button><span class="bit-power">2⁶</span></div>
+            <div class="bit-column"><span class="bit-place">32</span><button type="button" role="switch" aria-checked="true" aria-label="Toggle bit with place value 32" data-bit="2">1</button><span class="bit-power">2⁵</span></div>
+            <div class="bit-column"><span class="bit-place">16</span><button type="button" role="switch" aria-checked="false" aria-label="Toggle bit with place value 16" data-bit="3">0</button><span class="bit-power">2⁴</span></div>
+            <div class="bit-column"><span class="bit-place">8</span><button type="button" role="switch" aria-checked="true" aria-label="Toggle bit with place value 8" data-bit="4">1</button><span class="bit-power">2³</span></div>
+            <div class="bit-column"><span class="bit-place">4</span><button type="button" role="switch" aria-checked="false" aria-label="Toggle bit with place value 4" data-bit="5">0</button><span class="bit-power">2²</span></div>
+            <div class="bit-column"><span class="bit-place">2</span><button type="button" role="switch" aria-checked="true" aria-label="Toggle bit with place value 2" data-bit="6">1</button><span class="bit-power">2¹</span></div>
+            <div class="bit-column"><span class="bit-place">1</span><button type="button" role="switch" aria-checked="false" aria-label="Toggle bit with place value 1" data-bit="7">0</button><span class="bit-power">2⁰</span></div>
+          </div>
+          <div class="byte-math"><span id="byte-equation">32 + 8 + 2</span><i>=</i><strong id="byte-total">42</strong></div>
+          <p class="switch-explanation">Each switch contributes its place value when it is on. Add the glowing values to get the decimal total.</p>
+        </div>
+      </div>
+      <div class="challenge-panel binary-challenge">
+        <div><p class="eyebrow">BINARY CHALLENGE / SCORE <strong id="binary-score">0</strong></p><h3 id="binary-challenge-prompt">Turn 13 into an 8-bit binary number.</h3><p>Type your answer below. Leading zeroes count—every byte has eight bits.</p></div>
+        <div class="challenge-answer"><label class="visually-hidden" for="binary-answer">Your 8-bit binary answer</label><input id="binary-answer" type="text" inputmode="numeric" maxlength="8" placeholder="00001101"><button class="control-button challenge-button" id="binary-check" type="button">Check <span>→</span></button><p class="challenge-feedback" id="binary-feedback" aria-live="polite"></p></div>
+      </div>
+      <div class="experiment-footer">
+        <button class="completion-button" type="button" data-complete="binary" aria-pressed="false">Mark experiment complete <span aria-hidden="true">○</span></button>
+        <div class="prev-next"><a class="prev-link" href="#ram">← RAM</a><a class="next-link" href="#storage">Next: Storage <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="experiment-section" id="storage" data-experiment="storage">
+      <header class="experiment-heading">
+        <div class="experiment-kicker"><span>EXPERIMENT 04</span><span class="kicker-line"></span><span>KEEPING DATA</span></div>
+        <h2>Where Does Your <span>Data Live?</span></h2>
+        <p>Files take up real space. Add a few to this tiny drive, watch the capacity change, then delete one to get that space back.</p>
+      </header>
+      <div class="question-strip"><span class="question-mark">?</span><p><strong>THE QUESTION</strong> How many pictures, songs, or videos fit on a drive before it fills up?</p></div>
+      <div class="storage-lab lab-layout">
+        <div class="lab-controls storage-controls">
+          <div class="panel-heading"><span>01 / ADD A FILE</span><span class="live-indicator">2 GB VIRTUAL DRIVE</span></div>
+          <label class="field-label" for="file-name">Name your file</label>
+          <input id="file-name" type="text" maxlength="26" placeholder="e.g. summer-photo">
+          <label class="field-label" for="file-type">Choose a file type</label>
+          <select id="file-type"><option value="image">Image</option><option value="video">Video</option><option value="document">Document</option><option value="audio">Audio</option></select>
+          <label class="field-label range-label" for="file-size">File size <output id="file-size-output" for="file-size">4 MB</output></label>
+          <input id="file-size" type="range" min="1" max="500" step="1" value="4">
+          <div class="range-scale"><span>1 MB</span><span>500 MB</span></div>
+          <button class="control-button control-primary add-file-button" id="add-file" type="button">Save file to drive <span>＋</span></button>
+          <p class="storage-message" id="storage-message" aria-live="polite">Choose a file to see how much room it uses.</p>
+        </div>
+        <div class="storage-drive-panel">
+          <div class="panel-heading"><span>02 / YOUR STORAGE DRIVE</span><span class="drive-pulse"><i></i> LIVE</span></div>
+          <div class="drive-capacity"><div><span>USED SPACE</span><strong id="storage-used">0 MB</strong></div><div><span>AVAILABLE</span><strong id="storage-available">2 GB</strong></div></div>
+          <div class="storage-bar" role="progressbar" aria-label="Drive space used" aria-valuemin="0" aria-valuemax="2048" aria-valuenow="0"><span id="storage-fill"></span></div>
+          <div class="storage-scale"><span>0 MB</span><span>2 GB TOTAL</span></div>
+          <div class="file-list-heading"><span>FILES ON THIS DRIVE</span><span id="file-count">0 FILES</span></div>
+          <div class="file-list" id="file-list" aria-live="polite"><p class="empty-files">Your drive is empty. Add a file to begin.</p></div>
+        </div>
+      </div>
+      <div class="unit-guide">
+        <div class="unit-intro"><p class="eyebrow">A QUICK GUIDE TO SIZE</p><p>Digital sizes scale up in steps. One byte holds 8 bits, enough for a single simple character. This guide uses 1,024 units per step.</p></div>
+        <div class="unit-row"><span><strong>8 bits</strong><small>1 byte</small></span><span><strong>1,024 KB</strong><small>1 MB</small></span><span><strong>1,024 MB</strong><small>1 GB</small></span><span><strong>1,024 GB</strong><small>1 TB</small></span></div>
+      </div>
+      <div class="storage-comparison">
+        <div><span class="compare-icon storage-icon">HDD</span><p><strong>Hard disk drive</strong><br>Stores data on spinning magnetic disks. Lots of space for less cost, with moving parts.</p></div>
+        <div><span class="compare-icon">SSD</span><p><strong>Solid-state drive</strong><br>Stores data in flash-memory chips. No moving parts, so it is usually faster and quieter.</p></div>
+        <div><span class="compare-icon ram-icon">RAM</span><p><strong>RAM is different</strong><br>It is a temporary workspace—not a place to keep files permanently.</p></div>
+      </div>
+      <div class="challenge-panel">
+        <div><p class="eyebrow">YOUR STORAGE CHALLENGE</p><h3>Fit a 300 MB video and a 4 MB image.</h3><p>Add both sample files. Can you find how much space remains on the 2 GB drive?</p></div>
+        <button class="control-button challenge-button" id="storage-challenge" type="button">Check my drive <span>→</span></button>
+        <p class="challenge-feedback" id="storage-challenge-feedback" aria-live="polite"></p>
+      </div>
+      <div class="experiment-footer">
+        <button class="completion-button" type="button" data-complete="storage" aria-pressed="false">Mark experiment complete <span aria-hidden="true">○</span></button>
+        <div class="prev-next"><a class="prev-link" href="#binary">← Binary</a><a class="next-link" href="#build">Final challenge: Build a computer <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="experiment-section build-section" id="build" data-experiment="build">
+      <header class="experiment-heading">
+        <div class="experiment-kicker"><span>FINAL EXPERIMENT</span><span class="kicker-line"></span><span>PUT IT ALL TOGETHER</span></div>
+        <h2>Build a <span>Computer.</span></h2>
+        <p>The parts are on the bench. Pick the right pieces to make a computer that can receive, process, remember, and show information.</p>
+      </header>
+      <div class="question-strip"><span class="question-mark">?</span><p><strong>THE QUESTION</strong> What does a computer need to turn an idea into something you can see?</p></div>
+      <div class="build-lab">
+        <div class="build-board" aria-label="Virtual computer with five component slots">
+          <div class="build-board-title"><span>INSIDE.COMPUTER / DIY-01</span><span class="board-status" id="build-status">AWAITING COMPONENTS</span></div>
+          <div class="build-slots">
+            <label class="build-slot"><span class="slot-number">01</span><span class="slot-label">PROCESSOR</span><select data-component="cpu" aria-label="Choose a CPU"><option value="">Choose CPU…</option><option value="cpu-good">4-core CPU</option><option value="cpu-good2">2-core CPU</option><option value="cpu-bad">Graphics card</option></select><small class="slot-role">Runs instructions and calculations.</small></label>
+            <label class="build-slot"><span class="slot-number">02</span><span class="slot-label">WORKSPACE</span><select data-component="ram" aria-label="Choose RAM"><option value="">Choose RAM…</option><option value="ram-good">8 GB RAM</option><option value="ram-good2">16 GB RAM</option><option value="ram-bad">Solid-state drive</option></select><small class="slot-role">Holds the work in progress.</small></label>
+            <label class="build-slot"><span class="slot-number">03</span><span class="slot-label">LONG-TERM MEMORY</span><select data-component="storage" aria-label="Choose storage"><option value="">Choose storage…</option><option value="storage-good">512 GB SSD</option><option value="storage-good2">1 TB hard drive</option><option value="storage-bad">RAM module</option></select><small class="slot-role">Keeps files when power is off.</small></label>
+            <label class="build-slot"><span class="slot-number">04</span><span class="slot-label">INPUT</span><select data-component="input" aria-label="Choose an input device"><option value="">Choose input…</option><option value="input-good">Keyboard</option><option value="input-good2">Mouse</option><option value="input-bad">Monitor</option></select><small class="slot-role">Sends commands and data in.</small></label>
+            <label class="build-slot"><span class="slot-number">05</span><span class="slot-label">OUTPUT</span><select data-component="output" aria-label="Choose an output device"><option value="">Choose output…</option><option value="output-good">Display</option><option value="output-good2">Speakers</option><option value="output-bad">Keyboard</option></select><small class="slot-role">Shows or plays the result.</small></label>
+          </div>
+          <div class="build-actions"><button class="control-button control-primary" id="assemble-computer" type="button">Power on the build <span>⏻</span></button><button class="text-button" id="reset-build" type="button">Reset build <span>↺</span></button></div>
+          <div class="build-result" id="build-result" aria-live="polite">Choose a part for every slot, then power on your build.</div>
+        </div>
+        <aside class="build-checklist">
+          <p class="eyebrow">A COMPUTER NEEDS…</p>
+          <ul><li data-check="cpu"><span>01</span>A processor to think</li><li data-check="ram"><span>02</span>RAM to work in</li><li data-check="storage"><span>03</span>Storage to keep files</li><li data-check="input"><span>04</span>Input to receive data</li><li data-check="output"><span>05</span>Output to share results</li></ul>
+          <p class="checklist-note">Choose one component for each job. Some items on the bench are clever decoys.</p>
+        </aside>
+      </div>
+      <div class="learning-note"><span class="note-symbol">i</span><p><strong>From input to output:</strong> you give the computer information, the CPU processes it using RAM as its workspace, storage keeps files for later, and output devices present the result.</p></div>
+      <div class="experiment-footer">
+        <button class="completion-button" type="button" data-complete="build" aria-pressed="false">Mark experiment complete <span aria-hidden="true">○</span></button>
+        <div class="prev-next"><a class="prev-link" href="#storage">← Storage</a><a class="next-link" href="#discover">Back to the beginning ↑</a></div>
+      </div>
+    </section>
+
+    <section class="closing-note" aria-label="End of the field guide">
+      <span class="closing-icon" aria-hidden="true">✳</span>
+      <p>Keep asking how things work.</p>
+      <a class="closing-tag" href="#discover">BACK TO THE BEGINNING ↑</a>
+    </section>
+    <section class="final-quiz-section" id="final-challenge" aria-labelledby="final-quiz-title">
+      <header class="final-quiz-heading">
+        <p class="eyebrow"><span class="section-index">FINAL / 05</span> KNOWLEDGE CHECK</p>
+        <h2 id="final-quiz-title">THE FINAL CHALLENGE</h2>
+        <p>How well do you understand what's inside a computer?</p>
+      </header>
+      <div class="quiz-shell">
+        <div class="quiz-topline">
+          <span>INSIDE.COMPUTER / FIELD TEST</span>
+          <span class="quiz-score-display">SCORE <strong id="quiz-score">0</strong></span>
+        </div>
+        <div class="quiz-progress-row">
+          <span id="quiz-progress-label">QUESTION 1 OF 5</span>
+          <span id="quiz-progress-count">0 ANSWERED</span>
+        </div>
+        <div class="progress-track quiz-progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <span id="quiz-progress-fill"></span>
+        </div>
+        <div id="quiz-question-panel">
+          <h3 class="quiz-question" id="quiz-question-text"></h3>
+          <div class="quiz-options" role="group" aria-label="Answer choices">
+            <button class="quiz-option" type="button" data-quiz-option aria-pressed="false"><span class="option-letter">A</span><span class="option-copy"></span><span class="option-state" aria-hidden="true"></span></button>
+            <button class="quiz-option" type="button" data-quiz-option aria-pressed="false"><span class="option-letter">B</span><span class="option-copy"></span><span class="option-state" aria-hidden="true"></span></button>
+            <button class="quiz-option" type="button" data-quiz-option aria-pressed="false"><span class="option-letter">C</span><span class="option-copy"></span><span class="option-state" aria-hidden="true"></span></button>
+            <button class="quiz-option" type="button" data-quiz-option aria-pressed="false"><span class="option-letter">D</span><span class="option-copy"></span><span class="option-state" aria-hidden="true"></span></button>
+          </div>
+          <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+          <div class="quiz-actions">
+            <span class="quiz-instruction">Choose one answer to continue.</span>
+            <button class="control-button control-primary" id="quiz-next" type="button" disabled>Next Question <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="quiz-result" id="quiz-result" aria-live="polite" hidden>
+          <p class="eyebrow">FIELD TEST COMPLETE</p>
+          <h3 id="quiz-result-score"></h3>
+          <strong class="quiz-percentage" id="quiz-percentage"></strong>
+          <p class="quiz-result-message" id="quiz-result-message"></p>
+          <button class="control-button control-primary" id="quiz-restart" type="button">Restart Quiz <span aria-hidden="true">↺</span></button>
+        </div>
+      </div>
+    </section>
+    <dialog class="topic-dialog" aria-labelledby="dialog-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="eyebrow"><span class="status-dot"></span> A QUICK LOOK INSIDE</p>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-copy"></p>
+      <div class="dialog-fact"><span>THE SHORT VERSION</span><p></p></div>
+      <form method="dialog"><button class="button button-primary">Got it <span aria-hidden="true">✓</span></button></form>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>inside<span class="brand-dot">.</span>computer</span></a>
+    <span>Hack Club Explorables Challenge <span aria-hidden="true">✳</span></span>
+    <span class="footer-code"><a href="#laboratory">A FIELD GUIDE / VOL. 001</a></span>
+  </footer>
+</body>
+</html>
